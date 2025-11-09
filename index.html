@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>South Texas Fishing Intelligence Corpus</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #e0e0e0;
+        }
+        h1 {
+            color: #4fc3f7;
+            border-bottom: 3px solid #4fc3f7;
+            padding-bottom: 10px;
+        }
+        .station-group {
+            background: #2d2d2d;
+            border: 2px solid #444;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .station-group h2 {
+            color: #ffa726;
+            margin-top: 0;
+        }
+        .data-section {
+            background: #3a3a3a;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #66bb6a;
+        }
+        .data-section h3 {
+            color: #66bb6a;
+            margin-top: 0;
+        }
+        .current-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+            margin: 10px 0;
+        }
+        .timestamp {
+            color: #999;
+            font-size: 12px;
+        }
+        .reading {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #555;
+        }
+        .reading:last-child {
+            border-bottom: none;
+        }
+        .label {
+            color: #aaa;
+        }
+        .value {
+            color: #fff;
+            font-weight: bold;
+        }
+        .loading {
+            color: #ffa726;
+            font-style: italic;
+        }
+        .error {
+            color: #ef5350;
+            font-weight: bold;
+        }
+        .trend {
+            font-size: 18px;
+            margin-left: 10px;
+        }
+        .trend.rising { color: #66bb6a; }
+        .trend.falling { color: #ef5350; }
+        .trend.stable { color: #ffa726; }
+    </style>
+</head>
+<body>
+    <h1>🎣 South Texas Fishing Intelligence Corpus</h1>
+    <p style="color: #aaa;">Last Updated: <span id="last-update"></span></p>
+
+    <!-- Port Aransas Area -->
+    <div class="station-group">
+        <h2>📍 Port Aransas (Station 8775237)</h2>
+        <div class="data-section" id="port-aransas-water-level">
+            <h3>Water Level / Tides</h3>
+            <div class="loading">Loading...</div>
+        </div>
+        <div class="data-section" id="port-aransas-water-temp">
+            <h3>Water Temperature</h3>
+            <div class="loading">Loading...</div>
+        </div>
+        <div class="data-section" id="port-aransas-air-pressure">
+            <h3>Air Pressure (Barometer)</h3>
+            <div class="loading">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Station 8775222 -->
+    <div class="station-group">
+        <h2>📍 Station 8775222</h2>
+        <div class="data-section" id="station-8775222-wind">
+            <h3>Wind Conditions</h3>
+            <div class="loading">Loading...</div>
+        </div>
+        <div class="data-section" id="station-8775222-water-level">
+            <h3>Water Level</h3>
+            <div class="loading">Loading...</div>
+        </div>
+        <div class="data-section" id="station-8775222-air-pressure">
+            <h3>Air Pressure</h3>
+            <div class="loading">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Station 8775283 -->
+    <div class="station-group">
+        <h2>📍 Station 8775283</h2>
+        <div class="data-section" id="station-8775283-water-level">
+            <h3>Water Level</h3>
+            <div class="loading">Loading...</div>
+        </div>
+        <div class="data-section" id="station-8775283-wind">
+            <h3>Wind Conditions</h3>
+            <div class="loading">Loading...</div>
+        </div>
+        <div class="data-section" id="station-8775283-water-temp">
+            <h3>Water Temperature</h3>
+            <div class="loading">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Station 8775296 -->
+    <div class="station-group">
+        <h2>📍 Station 8775296</h2>
+        <div class="data-section" id="station-8775296-water-level">
+            <h3>Water Level</h3>
+            <div class="loading">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Station 8775241 -->
+    <div class="station-group">
+        <h2>📍 Station 8775241</h2>
+        <div class="data-section" id="station-8775241-water-level">
+            <h3>Water Level</h3>
+            <div class="loading">Loading...</div>
+        </div>
+        <div class="data-section" id="station-8775241-air-pressure">
+            <h3>Air Pressure</h3>
+            <div class="loading">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Station 8775132 -->
+    <div class="station-group">
+        <h2>📍 Station 8775132</h2>
+        <div class="data-section" id="station-8775132-water-level">
+            <h3>Water Level</h3>
+            <div class="loading">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Current Stations -->
+    <div class="station-group">
+        <h2>🌊 Current Stations</h2>
+        <div class="data-section" id="current-cc0401">
+            <h3>CC0401 Currents</h3>
+            <div class="loading">Loading...</div>
+        </div>
+        <div class="data-section" id="current-cc0201">
+            <h3>CC0201 Currents</h3>
+            <div class="loading">Loading...</div>
+        </div>
+        <div class="data-section" id="current-cc0302">
+            <h3>CC0302 Currents</h3>
+            <div class="loading">Loading...</div>
+        </div>
+        <div class="data-section" id="current-cc0601">
+            <h3>CC0601 Currents</h3>
+            <div class="loading">Loading...</div>
+        </div>
+    </div>
+
+    <script>
+        // Utility function to format dates for NOAA API
+        function formatDate(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}${month}${day}`;
+        }
+
+        // Get date range for API calls
+        function getDateRange(hoursBack = 24) {
+            const end = new Date();
+            const begin = new Date(end.getTime() - (hoursBack * 60 * 60 * 1000));
+            return {
+                begin: formatDate(begin),
+                end: formatDate(end)
+            };
+        }
+
+        // Calculate trend from data array
+        function calculateTrend(dataArray, valueKey) {
+            if (!dataArray || dataArray.length < 2) return 'stable';
+            
+            const recent = dataArray.slice(-6); // Last 6 readings
+            const values = recent.map(d => parseFloat(d[valueKey])).filter(v => !isNaN(v));
+            
+            if (values.length < 2) return 'stable';
+            
+            const first = values[0];
+            const last = values[values.length - 1];
+            const change = last - first;
+            
+            if (Math.abs(change) < 0.1) return 'stable';
+            return change > 0 ? 'rising' : 'falling';
+        }
+
+        // Get trend arrow
+        function getTrendArrow(trend) {
+            if (trend === 'rising') return '↑';
+            if (trend === 'falling') return '↓';
+            return '→';
+        }
+
+        // Fetch data from NOAA API
+        async function fetchNOAAData(station, product, hoursBack = 24) {
+            const dates = getDateRange(hoursBack);
+            const url = `https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=${station}&begin_date=${dates.begin}&end_date=${dates.end}&product=${product}&datum=MLLW&units=english&time_zone=lst_ldt&format=json&application=SouthTexasFishing`;
+            
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                if (data.error) {
+                    throw new Error(data.error.message);
+                }
+                
+                return data;
+            } catch (error) {
+                console.error(`Error fetching ${product} for station ${station}:`, error);
+                return { error: error.message };
+            }
+        }
+
+        // Display water level data
+        function displayWaterLevel(elementId, data) {
+            const element = document.getElementById(elementId);
+            
+            if (data.error) {
+                element.innerHTML = `<div class="error">Error: ${data.error}</div>`;
+                return;
+            }
+            
+            if (!data.data || data.data.length === 0) {
+                element.innerHTML = `<div class="error">No data available</div>`;
+                return;
+            }
+            
+            const latest = data.data[data.data.length - 1];
+            const trend = calculateTrend(data.data, 'v');
+            const trendArrow = getTrendArrow(trend);
+            
+            element.innerHTML = `
+                <div class="current-value">
+                    ${parseFloat(latest.v).toFixed(2)} ft
+                    <span class="trend ${trend}">${trendArrow}</span>
+                </div>
+                <div class="reading">
+                    <span class="label">Status:</span>
+                    <span class="value">${trend.toUpperCase()}</span>
+                </div>
+                <div class="reading">
+                    <span class="label">Latest Reading:</span>
+                    <span class="value">${latest.t}</span>
+                </div>
+                <div class="reading">
+                    <span class="label">24hr High:</span>
+                    <span class="value">${Math.max(...data.data.map(d => parseFloat(d.v))).toFixed(2)} ft</span>
+                </div>
+                <div class="reading">
+                    <span class="label">24hr Low:</span>
+                    <span class="value">${Math.min(...data.data.map(d => parseFloat(d.v))).toFixed(2)} ft</span>
+                </div>
+            `;
+        }
+
+        // Display air pressure data
+        function displayAirPressure(elementId, data) {
+            const element = document.getElementById(elementId);
+            
+            if (data.error) {
+                element.innerHTML = `<div class="error">Error: ${data.error}</div>`;
+                return;
+            }
+            
+            if (!data.data || data.data.length === 0) {
+                element.innerHTML = `<div class="error">No data available</div>`;
+                return;
+            }
+            
+            const latest = data.data[data.data.length - 1];
+            const trend = calculateTrend(data.data, 'v');
+            const trendArrow = getTrendArrow(trend);
+            
+            // Calculate 24hr change
+            const first = parseFloat(data.data[0].v);
+            const last = parseFloat(latest.v);
+            const change = (last - first).toFixed(3);
+            
+            element.innerHTML = `
+                <div class="current-value">
+                    ${parseFloat(latest.v).toFixed(3)} inHg
+                    <span class="trend ${trend}">${trendArrow}</span>
+                </div>
+                <div class="reading">
+                    <span class="label">Trend:</span>
+                    <span class="value">${trend.toUpperCase()}</span>
+                </div>
+                <div class="reading">
+                    <span class="label">24hr Change:</span>
+                    <span class="value">${change > 0 ? '+' : ''}${change} inHg</span>
+                </div>
+                <div class="reading">
+                    <span class="label">Latest Reading:</span>
+                    <span class="value">${latest.t}</span>
+                </div>
+            `;
+        }
+
+        // Display wind data
+        function displayWind(elementId, data) {
+            const element = document.getElementById(elementId);
+            
+            if (data.error) {
+                element.innerHTML = `<div class="error">Error: ${data.error}</div>`;
+                return;
+            }
+            
+            if (!data.data || data.data.length === 0) {
+                element.innerHTML = `<div class="error">No data available</div>`;
+                return;
+            }
+            
+            const latest = data.data[data.data.length - 1];
+            
+            // Calculate average wind for last 3 hours
+            const recentData = data.data.slice(-18); // 6-min intervals
+            const avgSpeed = (recentData.reduce((sum, d) => sum + parseFloat(d.s), 0) / recentData.length).toFixed(1);
+            
+            element.innerHTML = `
+                <div class="current-value">
+                    ${parseFloat(latest.s).toFixed(1)} mph
+                </div>
+                <div class="reading">
+                    <span class="label">Direction:</span>
+                    <span class="value">${latest.dr}° (${getWindDirection(latest.dr)})</span>
+                </div>
+                <div class="reading">
+                    <span class="label">Gusts:</span>
+                    <span class="value">${parseFloat(latest.g).toFixed(1)} mph</span>
+                </div>
+                <div class="reading">
+                    <span class="label">3hr Average:</span>
+                    <span class="value">${avgSpeed} mph</span>
+                </div>
+                <div class="reading">
+                    <span class="label">Latest Reading:</span>
+                    <span class="value">${latest.t}</span>
+                </div>
+            `;
+        }
+
+        // Display water temperature
+        function displayWaterTemp(elementId, data) {
+            const element = document.getElementById(elementId);
+            
+            if (data.error) {
+                element.innerHTML = `<div class="error">Error: ${data.error}</div>`;
+                return;
+            }
+            
+            if (!data.data || data.data.length === 0) {
+                element.innerHTML = `<div class="error">No data available</div>`;
+                return;
+            }
+            
+            const latest = data.data[data.data.length - 1];
+            const trend = calculateTrend(data.data, 'v');
+            const trendArrow = getTrendArrow(trend);
+            
+            element.innerHTML = `
+                <div class="current-value">
+                    ${parseFloat(latest.v).toFixed(1)}°F
+                    <span class="trend ${trend}">${trendArrow}</span>
+                </div>
+                <div class="reading">
+                    <span class="label">Trend:</span>
+                    <span class="value">${trend.toUpperCase()}</span>
+                </div>
+                <div class="reading">
+                    <span class="label">Latest Reading:</span>
+                    <span class="value">${latest.t}</span>
+                </div>
+            `;
+        }
+
+        // Display current data
+        function displayCurrents(elementId, data) {
+            const element = document.getElementById(elementId);
+            
+            if (data.error) {
+                element.innerHTML = `<div class="error">Error: ${data.error}</div>`;
+                return;
+            }
+            
+            if (!data.data || data.data.length === 0) {
+                element.innerHTML = `<div class="error">No data available</div>`;
+                return;
+            }
+            
+            const latest = data.data[data.data.length - 1];
+            
+            element.innerHTML = `
+                <div class="current-value">
+                    ${parseFloat(latest.s).toFixed(2)} knots
+                </div>
+                <div class="reading">
+                    <span class="label">Direction:</span>
+                    <span class="value">${latest.d}° (${getWindDirection(latest.d)})</span>
+                </div>
+                <div class="reading">
+                    <span class="label">Latest Reading:</span>
+                    <span class="value">${latest.t}</span>
+                </div>
+            `;
+        }
+
+        // Convert degrees to cardinal direction
+        function getWindDirection(degrees) {
+            const directions = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 
+                              'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+            const index = Math.round(((degrees % 360) / 22.5));
+            return directions[index % 16];
+        }
+
+        // Load all data
+        async function loadAllData() {
+            document.getElementById('last-update').textContent = new Date().toLocaleString();
+
+            // Port Aransas (8775237)
+            const paWaterLevel = await fetchNOAAData('8775237', 'water_level', 24);
+            displayWaterLevel('port-aransas-water-level', paWaterLevel);
+            
+            const paWaterTemp = await fetchNOAAData('8775237', 'water_temperature', 24);
+            displayWaterTemp('port-aransas-water-temp', paWaterTemp);
+            
+            const paAirPressure = await fetchNOAAData('8775237', 'air_pressure', 72);
+            displayAirPressure('port-aransas-air-pressure', paAirPressure);
+
+            // Station 8775222
+            const s222Wind = await fetchNOAAData('8775222', 'wind', 24);
+            displayWind('station-8775222-wind', s222Wind);
+            
+            const s222WaterLevel = await fetchNOAAData('8775222', 'water_level', 24);
+            displayWaterLevel('station-8775222-water-level', s222WaterLevel);
+            
+            const s222AirPressure = await fetchNOAAData('8775222', 'air_pressure', 72);
+            displayAirPressure('station-8775222-air-pressure', s222AirPressure);
+
+            // Station 8775283
+            const s283WaterLevel = await fetchNOAAData('8775283', 'water_level', 24);
+            displayWaterLevel('station-8775283-water-level', s283WaterLevel);
+            
+            const s283Wind = await fetchNOAAData('8775283', 'wind', 72);
+            displayWind('station-8775283-wind', s283Wind);
+            
+            const s283WaterTemp = await fetchNOAAData('8775283', 'water_temperature', 72);
+            displayWaterTemp('station-8775283-water-temp', s283WaterTemp);
+
+            // Station 8775296
+            const s296WaterLevel = await fetchNOAAData('8775296', 'water_level', 24);
+            displayWaterLevel('station-8775296-water-level', s296WaterLevel);
+
+            // Station 8775241
+            const s241WaterLevel = await fetchNOAAData('8775241', 'water_level', 24);
+            displayWaterLevel('station-8775241-water-level', s241WaterLevel);
+            
+            const s241AirPressure = await fetchNOAAData('8775241', 'air_pressure', 72);
+            displayAirPressure('station-8775241-air-pressure', s241AirPressure);
+
+            // Station 8775132
+            const s132WaterLevel = await fetchNOAAData('8775132', 'water_level', 24);
+            displayWaterLevel('station-8775132-water-level', s132WaterLevel);
+
+            // Current stations
+            const curr0401 = await fetchNOAAData('cc0401', 'currents', 24);
+            displayCurrents('current-cc0401', curr0401);
+            
+            const curr0201 = await fetchNOAAData('cc0201', 'currents', 24);
+            displayCurrents('current-cc0201', curr0201);
+            
+            const curr0302 = await fetchNOAAData('cc0302', 'currents', 24);
+            displayCurrents('current-cc0302', curr0302);
+            
+            const curr0601 = await fetchNOAAData('cc0601', 'currents', 24);
+            displayCurrents('current-cc0601', curr0601);
+        }
+
+        // Load data on page load
+        window.addEventListener('load', loadAllData);
+
+        // Refresh every 10 minutes
+        setInterval(loadAllData, 600000);
+    </script>
+</body>
+</html>
